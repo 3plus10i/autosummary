@@ -15,16 +15,16 @@
     // 3. 创建元素
     const elements = ctx.createElements();
 
-    // 4. 根据黑白名单控制按钮显隐
-    if (!ctx.shouldShowButton()) {
-        elements.container.style.display = 'none';
-    }
-
-    // 5. 创建历史面板
+    // 4. 创建历史面板
     const historyEls = ctx.createHistoryPanel(elements.shadow);
     elements.historyModal = historyEls.modal;
     elements.historyOverlay = historyEls.overlay;
 
-    // 6. 初始化事件
+    // 5. 初始化事件
     ctx.initializeEvents(elements);
+
+    // 6. 根据黑白名单将按钮收起到右下角边缘
+    if (!ctx.shouldShowButton()) {
+        ctx.hideAtBottomRight(elements.container);
+    }
 })();

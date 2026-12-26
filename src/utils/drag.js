@@ -83,6 +83,11 @@
         }, ANIM_DURATION + 50);
     }
 
+    function hideAtBottomRight(container) {
+        var rect = container.getBoundingClientRect();
+        hideContainer(container, 'right', window.innerHeight - DEFAULT_MARGIN_BOTTOM - rect.height / 2);
+    }
+
     function restoreContainer(container) {
         // 隐藏边缘指示器
         var indicator = document.querySelector('.ai-edge-indicator');
@@ -109,6 +114,8 @@
         });
         container.dataset.hideSide = '';
     }
+
+    ctx.hideAtBottomRight = hideAtBottomRight;
 
     // ===== 拖拽初始化 =====
     function initializeDrag(container, dragHandle, shadow) {

@@ -148,7 +148,7 @@
             settingsOverlay.style.display = 'none';
         });
         settingsPanel.querySelector('.hide-btn').addEventListener('click', () => {
-            container.style.display = 'none';
+            ctx.hideAtBottomRight(container);
             settingsPanel.style.display = 'none';
             settingsOverlay.style.display = 'none';
         });
